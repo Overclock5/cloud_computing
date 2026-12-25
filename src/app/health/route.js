@@ -12,7 +12,7 @@ export async function GET() {
 
   return NextResponse.json(
     {
-      roll_no: process.env.ROLL_NO || 'SET_ROLL_NO',
+      roll_no: process.env.ROLL_NO || SYSTEM.rollNo,
       problem: SYSTEM.problemNumber,
       commit,
     },
