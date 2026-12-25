@@ -57,11 +57,16 @@ export default function HomePage() {
 
   return (
     <>
-      <h1 className="page-title">CloudWise · Workload &amp; cost advisor</h1>
-      <p className="page-subtitle">
-        Describe a workload against the fictional ABES Cloud rate card. Get one service model, one deployment model,
-        a 5-option monthly cost comparison and a 24-hour elasticity simulation.
-      </p>
+      <section className="mesh-hero page-hero no-print">
+        <div className="hero-content">
+          <span className="hero-eyebrow">Problem 2 · Cloud Hackathon 2026 · Units 1–3</span>
+          <h1 className="hero-title">Choose the right cloud model. See the real monthly cost.</h1>
+          <p className="hero-subtitle">
+            Describe a workload against the fictional ABES Cloud rate card. Get one service model, one deployment model,
+            a 5-option monthly cost comparison and a 24-hour elasticity simulation — no real charges.
+          </p>
+        </div>
+      </section>
 
       <div className="layout-main">
         <form className="card" onSubmit={runEstimate}>

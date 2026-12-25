@@ -24,15 +24,15 @@ export function ElasticityChart({ elasticity }) {
           const val = Math.round(maxY * f);
           return (
             <g key={f}>
-              <line x1={pad.l} x2={W - pad.r} y1={y(val)} y2={y(val)} stroke="#e5ecf6" strokeWidth="1" />
-              <text x={pad.l - 8} y={y(val) + 4} textAnchor="end" fontSize="10" fill="#6b7c96">{val}</text>
+              <line x1={pad.l} x2={W - pad.r} y1={y(val)} y2={y(val)} stroke="#e3e8ee" strokeWidth="1" />
+              <text x={pad.l - 8} y={y(val) + 4} textAnchor="end" fontSize="10" fill="#64748d">{val}</text>
             </g>
           );
         })}
 
         {/* Fixed provisioning for the peak */}
-        <line x1={pad.l} x2={W - pad.r} y1={fixedY} y2={fixedY} stroke="#d97706" strokeWidth="2" strokeDasharray="6 4" />
-        <text x={W - pad.r - 4} y={fixedY - 5} textAnchor="end" fontSize="10" fontWeight="700" fill="#b45309">
+        <line x1={pad.l} x2={W - pad.r} y1={fixedY} y2={fixedY} stroke="#9b6829" strokeWidth="2" strokeDasharray="6 4" />
+        <text x={W - pad.r - 4} y={fixedY - 5} textAnchor="end" fontSize="10" fontWeight="700" fill="#9b6829">
           Fixed peak = {elasticity.fixedPeak}
         </text>
 
@@ -44,30 +44,30 @@ export function ElasticityChart({ elasticity }) {
             <g key={h.hour}>
               <rect
                 x={x} y={neededTop} width={barW} height={pad.t + plotH - neededTop}
-                fill="#2b5ce6" rx="2"
+                fill="#1c1e54" rx="2"
               >
                 <title>{`Hour ${h.hour}: ${h.rps} req/s, needed ${h.needed} instances`}</title>
               </rect>
               <rect
                 x={x + barW + 1} y={availTop} width={barW} height={pad.t + plotH - availTop}
-                fill={h.breach ? '#dc2626' : '#0e9f7a'} rx="2"
+                fill={h.breach ? '#ea2261' : '#533afd'} rx="2"
               >
                 <title>{`Hour ${h.hour}: available ${h.available}, served ${h.servedCapacity} req/s${h.breach ? ' — SLA BREACH' : ''}`}</title>
               </rect>
               {h.breach && (
-                <text x={x + barW + 1} y={availTop - 4} fontSize="10" fontWeight="700" fill="#dc2626">!</text>
+                <text x={x + barW + 1} y={availTop - 4} fontSize="10" fontWeight="700" fill="#ea2261">!</text>
               )}
-              <text x={x + barW} y={H - 14} textAnchor="middle" fontSize="9" fill="#6b7c96">{h.hour}</text>
+              <text x={x + barW} y={H - 14} textAnchor="middle" fontSize="9" fill="#64748d">{h.hour}</text>
             </g>
           );
         })}
-        <text x={pad.l + plotW / 2} y={H - 2} textAnchor="middle" fontSize="10" fill="#5d6d85">Hour of day (0–23)</text>
+        <text x={pad.l + plotW / 2} y={H - 2} textAnchor="middle" fontSize="10" fill="#64748d">Hour of day (0–23)</text>
       </svg>
       <div className="legend">
-        <span><i style={{ background: '#2b5ce6' }} />Instances needed (ceil(rps ÷ 70% capacity))</span>
-        <span><i style={{ background: '#0e9f7a' }} />Elastic available (1-hour delay)</span>
-        <span><i style={{ background: '#dc2626' }} />SLA breach hour</span>
-        <span><i style={{ background: '#d97706' }} />Fixed peak provisioning</span>
+        <span><i style={{ background: '#1c1e54' }} />Instances needed (ceil(rps ÷ 70% capacity))</span>
+        <span><i style={{ background: '#533afd' }} />Elastic available (1-hour delay)</span>
+        <span><i style={{ background: '#ea2261' }} />SLA breach hour</span>
+        <span><i style={{ background: '#9b6829' }} />Fixed peak provisioning</span>
       </div>
     </div>
   );
@@ -91,32 +91,32 @@ export function BreakEvenChart({ breakEven }) {
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cumulative cost: on-premise versus cloud over 36 months">
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
           <g key={f}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(maxY * f)} y2={y(maxY * f)} stroke="#e5ecf6" />
-            <text x={pad.l - 8} y={y(maxY * f) + 4} textAnchor="end" fontSize="10" fill="#6b7c96">
+            <line x1={pad.l} x2={W - pad.r} y1={y(maxY * f)} y2={y(maxY * f)} stroke="#e3e8ee" />
+            <text x={pad.l - 8} y={y(maxY * f) + 4} textAnchor="end" fontSize="10" fill="#64748d">
               ₹{Math.round(maxY * f / 1000)}k
             </text>
           </g>
         ))}
-        <path d={path('onPremise')} fill="none" stroke="#d97706" strokeWidth="2.5" />
-        <path d={path('cloud')} fill="none" stroke="#2b5ce6" strokeWidth="2.5" />
+        <path d={path('onPremise')} fill="none" stroke="#9b6829" strokeWidth="2.5" />
+        <path d={path('cloud')} fill="none" stroke="#533afd" strokeWidth="2.5" />
         {breakEven.breakEvenMonth && (
           <g>
             <line
               x1={x(breakEven.breakEvenMonth)} x2={x(breakEven.breakEvenMonth)}
-              y1={pad.t} y2={pad.t + plotH} stroke="#0e9f7a" strokeDasharray="5 4" strokeWidth="2"
+              y1={pad.t} y2={pad.t + plotH} stroke="#4434d4" strokeDasharray="5 4" strokeWidth="2"
             />
-            <text x={x(breakEven.breakEvenMonth) + 6} y={pad.t + 12} fontSize="11" fontWeight="700" fill="#0a7a5b">
+            <text x={x(breakEven.breakEvenMonth) + 6} y={pad.t + 12} fontSize="11" fontWeight="700" fill="#4434d4">
               Break-even: month {breakEven.breakEvenMonth}
             </text>
           </g>
         )}
         {[1, 6, 12, 18, 24, 30, 36].map((m) => (
-          <text key={m} x={x(m)} y={H - 12} textAnchor="middle" fontSize="10" fill="#6b7c96">M{m}</text>
+          <text key={m} x={x(m)} y={H - 12} textAnchor="middle" fontSize="10" fill="#64748d">M{m}</text>
         ))}
       </svg>
       <div className="legend">
-        <span><i style={{ background: '#d97706' }} />On-premise cumulative (₹2,40,000 upfront + ₹3,000/mo + storage/transfer)</span>
-        <span><i style={{ background: '#2b5ce6' }} />Cheapest cloud cumulative ({breakEven.cloudMonthlyReference?.toLocaleString('en-IN')} ₹/mo)</span>
+        <span><i style={{ background: '#9b6829' }} />On-premise cumulative (₹2,40,000 upfront + ₹3,000/mo + storage/transfer)</span>
+        <span><i style={{ background: '#533afd' }} />Cheapest cloud cumulative ({breakEven.cloudMonthlyReference?.toLocaleString('en-IN')} ₹/mo)</span>
       </div>
     </div>
   );

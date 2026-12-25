@@ -119,3 +119,5 @@ curl -X POST https://<your-domain>/api/estimate \
 The work in this repository is my own individual work, developed independently within the 48-hour hackathon window, and I can explain every file, formula and architectural choice in the viva.
 
 **AI tools used:** Arena.ai Agent Mode AI assistant — used to write application code, unit tests, architecture diagram and documentation, and to review the problem statements. All generated code was reviewed and verified locally (`npm test`, `npm run build`, endpoint checks) before committing. No other AI services or paid APIs are used by the running application.
+
+**Design attribution:** `DESIGN.md` follows the `stripe.com` design system from [OpenDesignMD](https://opendesignmd.com/designs/stripe/DESIGN.md) (MIT licensed), applied with local system fonts and zero external design/CDN services.

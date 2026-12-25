@@ -27,8 +27,8 @@ export default function EstimateView({ result, showSave = true }) {
   }
 
   return (
-    <div>
-      <div className="card recommendation">
+    <div className="panel-stack">
+      <div className="recommendation">
         <span className="badge badge-success">Recommendation</span>
         <h2>{recommendation.deploymentModel} · {recommendation.serviceModel}</h2>
         <div className="rec-picks">
@@ -68,10 +68,10 @@ export default function EstimateView({ result, showSave = true }) {
                       {o.key === 'onPremise' && `₹2,40,000 ÷ 36 mo + ₹3,000/mo`}
                     </div>
                   </td>
-                  <td>{formatRupees(o.compute)}</td>
-                  <td>{formatRupees(o.storage)}</td>
-                  <td>{formatRupees(o.transfer)}</td>
-                  <td><strong>{formatRupees(o.total)}</strong></td>
+                  <td className="num">{formatRupees(o.compute)}</td>
+                  <td className="num">{formatRupees(o.storage)}</td>
+                  <td className="num">{formatRupees(o.transfer)}</td>
+                  <td className="num"><strong>{formatRupees(o.total)}</strong></td>
                 </tr>
               ))}
             </tbody>
