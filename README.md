@@ -3,7 +3,7 @@
 ## 1. Project overview
 
 - **Project name:** CloudWise
-- **Student:** `[YOUR FULL NAME]` · **University roll number:** `[YOUR ROLL NUMBER]` · **Section:** `[SECTION]` · **Personal variant:** `[ASSIGNED VARIANT FROM LAST TWO DIGITS OF ROLL NUMBER]`
+- **Student:** Vineet Sharma · **University roll number:** `2500321540222` · **Section:** `02` · **Roll-number variant (last two digits `22`):** `[ASSIGNED VARIANT FROM COORDINATOR — KEEP FIXED PAGE 1 PARAMETERS UNCHANGED]`
 - **Problem chosen:** **2 — CloudWise: A Service-Model and Cost Advisor** (Cloud Hackathon 2026, Fundamental Cloud Computing 25VA302, Second Year, Individual, 48 hours)
 - **Summary (≤ 15 words):** Recommends cloud service and deployment models, compares monthly costs, and simulates 24-hour elasticity.
 

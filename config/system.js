@@ -34,7 +34,10 @@ export const SYSTEM = Object.freeze({
   storageRatePerGbMonth: 2,
   dataOutRatePerGb: 5,
 
-  // Deployment identity — ROLL_NO is supplied by the server from env vars (see .env.example)
+  // Deployment identity (roll number is public submission info, not a secret).
+  // ROLL_NO env var, if set in Vercel, overrides this default.
+  rollNo: '2500321540222',
+  rollLastTwoDigits: '22',
   problemNumber: 2,
 });
 

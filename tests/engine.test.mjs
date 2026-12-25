@@ -11,6 +11,9 @@ import { SYSTEM } from '../config/system.js';
 import { DEFAULT_WORKLOAD } from '../src/lib/templates.js';
 
 test('system parameters match page 1 of the problem statement', () => {
+  assert.equal(SYSTEM.rollNo, '2500321540222');
+  assert.equal(SYSTEM.rollLastTwoDigits, '22');
+  assert.equal(SYSTEM.problemNumber, 2);
   assert.equal(SYSTEM.targetUtilisation, 0.70);
   assert.equal(SYSTEM.minInstances, 1);
   assert.equal(SYSTEM.scaleUpDelayHours, 1);
