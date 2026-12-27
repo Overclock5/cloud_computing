@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
                 <span className="brand-mark">CW</span>
                 <span>
                   <strong>CloudWise</strong>
-                  <small>Service-Model &amp; Cost Advisor · Problem 2</small>
+                  <small>Service-Model &amp; Cost Advisor</small>
                 </span>
               </Link>
               <nav className="nav-links">
