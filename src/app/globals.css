@@ -127,19 +127,6 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 
   color: var(--ink-secondary);
   max-width: 680px;
 }
-.hero-eyebrow {
-  display: inline-block;
-  margin-bottom: 14px;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.1px;
-  text-transform: uppercase;
-  background: var(--primary-subdued);
-  color: var(--primary-deep);
-  border-radius: 9999px;
-  padding: 4px 10px;
-}
-
 .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
 .page-title {
   margin: 0 0 6px;
@@ -163,7 +150,16 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 
 
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.layout-main { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 24px; align-items: start; }
+.layout-main { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.advisor-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
+.advisor-column .card { margin-bottom: 0; }
 .panel-stack { display: flex; flex-direction: column; gap: 20px; }
 .panel-stack .card { margin-bottom: 0; }
 
@@ -211,9 +207,16 @@ input:focus, select:focus { outline: none; border-color: var(--primary); box-sha
 .btn-sm { padding: 7px 14px; font-size: 13px; }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
-.traffic-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.traffic-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .traffic-cell label { display: block; font-size: 10px; color: var(--ink-mute); margin-bottom: 2px; font-weight: 400; }
-.traffic-cell input { padding: 6px 4px; font-size: 12px; text-align: center; min-height: 34px; font-variant-numeric: tabular-nums; }
+.traffic-cell input { padding: 6px 2px; font-size: 12px; text-align: center; min-height: 34px; font-variant-numeric: tabular-nums; }
+
+.rate-ref { padding: 18px 20px; }
+.rate-ref h2 { font-size: 16px; margin-bottom: 10px; }
+.ref-table { font-size: 11px; }
+.ref-table th, .ref-table td { padding: 6px 4px; }
+.ref-table td:first-child { white-space: nowrap; }
+.ref-table code { font-size: 11px; background: var(--canvas-soft); padding: 2px 5px; border-radius: 4px; }
 
 .badge {
   display: inline-block; padding: 4px 10px; border-radius: 9999px;
@@ -290,6 +293,7 @@ tr.cheapest td:first-child::after { content: ' ★'; color: var(--primary); }
 
 @media (max-width: 1000px) {
   .layout-main { grid-template-columns: 1fr; }
+  .advisor-column { position: static; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-title { font-size: 40px; letter-spacing: -0.96px; }
 }
