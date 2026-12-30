@@ -34,9 +34,9 @@ Built-in 24-hour traffic templates (`src/lib/templates.js`): College ERP, Food d
 
 ## 3. Technical architecture
 
-![CloudWise architecture diagram](docs/architecture.pdf)
+![CloudWise architecture diagram](docs/architecture.png)
 
-[Download / view the architecture diagram (PDF)](docs/architecture.pdf)
+[View PNG diagram](docs/architecture.png) · [Download / view the architecture diagram (PDF)](docs/architecture.pdf)
 
 | Layer | Technology | Where it runs | Service model | Why |
 |---|---|---|---|---|
@@ -107,11 +107,11 @@ curl -X POST https://<your-domain>/api/estimate \
 
 ## 7. Important links
 
-- Live demo: `[DEPLOYED FRONTEND URL]`
-- Backend health: `[DEPLOYED URL]/health`
+- Live demo: https://cloudwise-overclock5s-projects.vercel.app
+- Backend health: https://cloudwise-overclock5s-projects.vercel.app/health (returns `{"roll_no":"2500321540222","problem":2,"commit":"<deployed short sha>"}`)
 - Public GitHub repository: https://github.com/Overclock5/cloud_computing
-- Architecture diagram: `docs/architecture.pdf` (uploaded with the Google Form)
-- Demo video (2–3 minutes, unlisted YouTube or Drive with view access): `[DEMO VIDEO LINK]`
+- Architecture diagram: `docs/architecture.png` and `docs/architecture.pdf` (either may be uploaded with the Google Form)
+- Demo video (2–3 minutes, unlisted YouTube or Drive with view access): `[DEMO VIDEO LINK]` — see `docs/demo-script.md` for a timed recording script; paste the link here after uploading
 - Test login: not required — `/` opens directly for evaluators; no credentials needed.
 
 ## 8. Declaration
